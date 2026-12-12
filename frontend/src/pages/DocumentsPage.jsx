@@ -141,7 +141,7 @@ export default function DocumentsPage() {
         </div>
       )}
 
-      <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="card vault-toolbar">
         <div className="tabs" style={{ borderBottom: 'none', paddingBottom: 0 }}>
           {['all', 'passport', 'visa', 'insurance', 'vaccination'].map((t) => (
             <button
@@ -156,10 +156,9 @@ export default function DocumentsPage() {
           ))}
         </div>
 
-        <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: 8 }}>
+        <form onSubmit={handleSearchSubmit} className="search-form">
           <input
-            className="input"
-            style={{ width: 230 }}
+            className="input search-input"
             placeholder="Search country or title..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

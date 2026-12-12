@@ -347,10 +347,9 @@ export default function AdminPanelPage() {
                   </span>
                 </div>
                 <p style={{ margin: '0 0 10px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{q.message}</p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                <div className="query-reply-row">
                   <input
-                    className="input"
-                    style={{ flex: 1, minWidth: 220 }}
+                    className="input query-reply-input"
                     placeholder={q.admin_response || 'Write response to user...'}
                     value={responseDrafts[q.id] ?? q.admin_response ?? ''}
                     onChange={(e) => setResponseDrafts((p) => ({ ...p, [q.id]: e.target.value }))}

@@ -70,7 +70,7 @@ export default function ChecklistsPage() {
         </button>
       </div>
 
-      <form onSubmit={handleSubmit} className="card form-grid" style={{ gridTemplateColumns: '1.5fr 1fr 1fr auto', alignItems: 'end' }}>
+      <form onSubmit={handleSubmit} className="card checklist-filter-grid">
         <div className="field">
           <label htmlFor="dest-country">Destination Country</label>
           <input

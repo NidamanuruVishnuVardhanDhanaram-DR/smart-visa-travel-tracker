@@ -336,7 +336,7 @@ export default function DocumentUploadPage() {
             />
           </div>
 
-          <div className="field full" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div className="field full submit-row">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
               <Lock size={14} /> Sensitive IDs are encrypted with AES-256-GCM at rest.
             </span>

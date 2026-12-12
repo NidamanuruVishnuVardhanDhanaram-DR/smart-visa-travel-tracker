@@ -42,15 +42,33 @@ export default function Layout() {
 
   return (
     <div className="app-shell">
+      {sidebarOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="brand-box">
-          <div className="brand-icon">
-            <ShieldCheck size={22} />
+          <div className="brand-left">
+            <div className="brand-icon">
+              <ShieldCheck size={22} />
+            </div>
+            <div>
+              <div className="brand-name">VisaGuard</div>
+              <div className="brand-sub">Travel Compliance Tracker</div>
+            </div>
           </div>
-          <div>
-            <div className="brand-name">VisaGuard</div>
-            <div className="brand-sub">Travel Compliance Tracker</div>
-          </div>
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         <nav className="nav-list">
@@ -97,7 +115,7 @@ export default function Layout() {
 
       <div className="main-area">
         <header className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="topbar-left">
             <button
               type="button"
               className="mobile-menu-btn"
@@ -106,19 +124,21 @@ export default function Layout() {
             >
               {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
-            <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-              Home Country: <strong>{user?.home_country || 'Not Set'}</strong>
+            <div className="topbar-country">
+              <span className="topbar-country-label">Home Country: </span>
+              <strong>{user?.home_country || 'Not Set'}</strong>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <NavLink to="/reminders" className="btn btn-secondary btn-sm">
+          <div className="topbar-actions">
+            <NavLink to="/reminders" className="btn btn-secondary btn-sm" title="Alerts & Reminders">
               <Bell size={15} />
-              Alerts {unreadCount > 0 ? `(${unreadCount})` : ''}
+              <span className="topbar-btn-text">Alerts</span>
+              {unreadCount > 0 ? ` (${unreadCount})` : ''}
             </NavLink>
-            <NavLink to="/documents/new" className="btn btn-primary btn-sm">
+            <NavLink to="/documents/new" className="btn btn-primary btn-sm" title="Add Document">
               <FilePlus2 size={15} />
-              Add Document
+              <span className="topbar-btn-text">Add Document</span>
             </NavLink>
           </div>
         </header>

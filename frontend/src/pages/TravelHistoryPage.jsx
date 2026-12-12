@@ -130,7 +130,7 @@ export default function TravelHistoryPage() {
       </div>
 
       {tab === 'trips' ? (
-        <div className="grid-2" style={{ gridTemplateColumns: '1fr 1.4fr', alignItems: 'start' }}>
+        <div className="trips-split-grid">
           <form onSubmit={handleSubmit} className="card form-grid">
             <h3 className="field full" style={{ fontSize: '1.05rem', marginBottom: 4 }}>
               Record Trip / Visa Entry

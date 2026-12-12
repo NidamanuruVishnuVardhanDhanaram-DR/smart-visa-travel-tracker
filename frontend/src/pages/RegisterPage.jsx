@@ -71,6 +71,15 @@ export default function RegisterPage() {
       </section>
 
       <section className="auth-panel">
+        <div className="mobile-auth-brand">
+          <div className="brand-icon">
+            <ShieldCheck size={20} />
+          </div>
+          <div>
+            <div style={{ fontWeight: 800, fontSize: '1.15rem' }}>VisaGuard</div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Smart Visa &amp; Travel Document Tracker</div>
+          </div>
+        </div>
         <div className="auth-card" style={{ maxWidth: 500 }}>
           <h2 style={{ fontSize: '1.45rem', fontWeight: 800, marginBottom: 6 }}>Create VisaGuard Account</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: 0, marginBottom: 18 }}>
